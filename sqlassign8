@@ -1,0 +1,34 @@
+1. Create a function to return student mark for a given student name.
+
+Use Products;
+
+CREATE TABLE Studt (
+    StudentID INT PRIMARY KEY AUTO_INCREMENT,
+    Name VARCHAR(100),
+    Marks INT
+);
+
+INSERT INTO Studt (Name, Marks) VALUES
+('Ravi', 45),
+('Priya', 78),
+('Arun', 55),
+('Divya', 90);
+
+DELIMITER $$
+
+CREATE FUNCTION GetStudentMarks(p_Name VARCHAR(100))
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    DECLARE v_Marks INT;
+
+    SELECT Marks INTO v_Marks
+    FROM Student
+    WHERE Name = p_Name;
+
+    RETURN v_Marks;
+END $$
+
+DELIMITER ;
+
+SELECT GetStudentMarks('Priya') AS Marks;
